@@ -74,7 +74,7 @@ Item {
 
             // the remapper is a screen, not a value, so it sits right after
             // the Controls group as a link row
-            if (key === 'tapTargetSize') {
+            if (key === 'confirmLaunch') {
                 result.push({ isHeader: false, isLink: true, link: 'remap', title: 'Remap Buttons' });
             }
         }
