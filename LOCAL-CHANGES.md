@@ -9,9 +9,9 @@ Fork: https://github.com/rwendell/retromega-neo, branch `homelab`. Upstream is
   the d-pad and analog sticks are fixed. The mapping is a permutation stored in
   `api.memory.buttonMap`; assigning a role swaps it with the button that had it.
 - The full description ("MORE") scrolls with the mouse wheel, Page Up/Page
-  Down, and by holding the pointer in the top/bottom 12% edge. Plasma Bigscreen
-  maps the right stick to the pointer, so pushing it to an edge scrolls; the
-  stick itself is not a theme-visible axis.
+  Down, pointer movement, and by holding the pointer in the top/bottom 12%
+  edge. Plasma Bigscreen maps the right stick to the pointer, so the stick
+  scrolls it; the stick itself is not a theme-visible axis.
 - Native badge: games with `x-native: true` in their Pegasus metadata show a
   `NATIVE` badge in the Details metadata column. `theme.isNative(game)` reads
   `game.extra.native`, which Pegasus exposes from the `x-native` field.

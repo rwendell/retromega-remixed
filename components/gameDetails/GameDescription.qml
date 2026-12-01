@@ -36,9 +36,10 @@ Item {
         scrollBy(direction * flickable.height * .9);
     }
 
-    // right stick is a pointer on this box; pushing it to the top or bottom
-    // edge scrolls while it stays there
+    // right stick is a pointer on this box: pointer movement scrolls
+    // proportionally, and holding it at the top or bottom edge keeps scrolling
     property int edgeDirection: 0;
+    property double lastPointerY: -1;
 
     Timer {
         interval: 120;
@@ -138,17 +139,26 @@ Item {
         anchors.fill: parent;
         hoverEnabled: true;
 
+        onEntered: lastPointerY = mouseY;
+
         onPositionChanged: {
             if (!active) {
                 edgeDirection = 0;
+                lastPointerY = mouseY;
                 return;
             }
+
+            if (lastPointerY >= 0) scrollBy((mouseY - lastPointerY) * .5);
+            lastPointerY = mouseY;
 
             const margin = height * .12;
             edgeDirection = mouseY < margin ? -1 : (mouseY > height - margin ? 1 : 0);
         }
 
-        onExited: edgeDirection = 0;
+        onExited: {
+            edgeDirection = 0;
+            lastPointerY = -1;
+        }
 
         onWheel: {
             if (!active) return;
