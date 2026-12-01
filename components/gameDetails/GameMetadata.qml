@@ -71,6 +71,27 @@ Item {
             topMargin: 8;
         }
 
+        Rectangle {
+            visible: theme.isNative(currentGame);
+            width: decompLabel.implicitWidth + 14;
+            height: decompLabel.implicitHeight + 6;
+            radius: 4;
+            color: theme.current.accentColor;
+
+            Text {
+                id: decompLabel;
+                anchors.centerIn: parent;
+                text: "NATIVE";
+                color: theme.current.focusTextColor;
+
+                font {
+                    pixelSize: pixelSize * .65;
+                    letterSpacing: 1;
+                    bold: true;
+                }
+            }
+        }
+
         Repeater {
             model: metadataText;
 

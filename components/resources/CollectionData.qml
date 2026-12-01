@@ -57,7 +57,7 @@ Item {
         '3ds', '32x', 'allgames', 'android', 'arcade', 'dreamcast', 'favorites',
         'fc', 'gamecube', 'gamegear', 'gb', 'gba', 'gbc', 'genesis',
         'mastersystem', 'megacd', 'megadrive', 'n64', 'nds', 'neogeo',
-        'neogeocd', 'nes', 'ngp', 'ngpc', 'pcengine', 'pico8', 'ps1', 'ps2', 'psp',
+        'neogeocd', 'nes', 'ngp', 'ngpc', 'pcengine', 'pico8', 'ps1', 'ps2', 'ps4', 'psp',
         'psvita', 'recents', 'saturn', 'segacd', 'sfc', 'snes', 'tg16',
         'vboy', 'wii', 'wiiu', 'wswan', 'wswanc', 'xbox',
     ];
@@ -229,6 +229,7 @@ Item {
         'pokemini': { color: '#19b091', vendor: 'Nintendo', year: '2001-2002' },
         'ports': { color: '#1d334a' },
         'ps2': { color: '#347867', vendor: 'Sony', year: '2000-2013', image: 'ps2' },
+        'ps4': { color: '#2b3a67', vendor: 'Sony', year: '2013-2020', image: 'ps4' },
         'psp': { color: '#2d4080', vendor: 'Sony', year: '2004-2014', image: 'psp' },
         'psvita': { color: '#2d4080', vendor: 'Sony', year: '2011-2019', image: 'psp', collectionImage: 'psvita' },
         'psx': { color: '#1f346b', vendor: 'Sony', year: '1994-2006', image: 'ps1' },

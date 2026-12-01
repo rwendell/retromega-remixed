@@ -623,13 +623,13 @@ Item {
                 { title: 'Select', key: theme.buttonGuide.accept, square: false, sigValue: 'accept' },
                 { title: 'Menu', key: theme.buttonGuide.cancel, square: false, sigValue: null },
                 { title: 'Settings', key: theme.xboxMode ? theme.buttonGuide.filters : theme.buttonGuide.details, square: false, sigValue: 'settings' },
-                { title: 'Attract', key: theme.buttonGuide.pageUp, square: true, sigValue: 'attract' },
+                { title: 'Demo', key: theme.buttonGuide.pageUp, square: true, sigValue: 'attract' },
                 { title: 'Search', key: theme.buttonGuide.pageDown, square: true, sigValue: 'search' },
             ] : [
                 { title: 'Menu', key: theme.buttonGuide.cancel, square: false, sigValue: null },
                 { title: 'Select', key: theme.buttonGuide.accept, square: false, sigValue: 'accept' },
                 { title: 'Settings', key: theme.xboxMode ? theme.buttonGuide.filters : theme.buttonGuide.details, square: false, sigValue: 'settings' },
-                { title: 'Attract', key: theme.buttonGuide.pageUp, square: true, sigValue: 'attract' },
+                { title: 'Demo', key: theme.buttonGuide.pageUp, square: true, sigValue: 'attract' },
                 { title: 'Search', key: theme.buttonGuide.pageDown, square: true, sigValue: 'search' },
             ])
             : (theme.xboxMode ? [

@@ -368,7 +368,7 @@ Item {
         'roundedCards': 'Rounded Card Corners',
         'swipePaging': 'Swipe Paging',
         'logoTitles': 'Replace Game Names with Logos',
-        'attractTitle': 'Game Title on Attract Mode',
+        'attractTitle': 'Game Title in Demo Mode',
         'favoritesOnTop': 'Favorites on Top',
         'delayedImage': 'Delayed Images',
         'showAllGames': 'Show All Games Collection',

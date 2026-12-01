@@ -30,6 +30,12 @@ Item {
     property bool galleryMode: false;
     property double fontScale: 1.0;
 
+    // Native port entries carry `x-native: true`, exposed by Pegasus as
+    // game.extra.native. Presence is enough: only decomp entries set it.
+    function isNative(game) {
+        return !!game && !!game.extra && game.extra.native !== undefined;
+    }
+
     function setFontScale() {
         const size = settings.get('fontSize');
 
