@@ -1,6 +1,7 @@
 import QtQuick 2.15
 
 import '../swipe' as Swipe
+import '../themes' as Themes
 
 Item {
     property alias settingsListView: settingsListView;
@@ -37,11 +38,35 @@ Item {
     // reorder rows appended under their own "Reorder" header. Each entry is
     // { isHeader: true, title }, { isLink: true, title } for the Platforms
     // row, or { key } for a plain setting row.
+    // the tab being shown (an index into settings.tabs)
+    property int tab: 0;
+    readonly property int lastTab: settings.tabs.length - 1;
+
+    // Switches tab, wrapping round at either end
+    function changeTab(step) {
+        setTab((tab + step + settings.tabs.length) % settings.tabs.length);
+    }
+
+    function setTab(index) {
+        if (index === tab || index < 0 || index > lastTab) return;
+
+        // the selection starts at the top of the new tab
+        currentKey = '';
+        tab = index;
+        settingsListView.positionViewAtBeginning();
+    }
+
     property var rowModel: {
         let result = [];
+        let section = '';
 
         for (const key of settings.keys) {
             const title = settings.sectionTitle(key);
+            if (title !== undefined) section = title;
+
+            // only the sections of the tab being shown
+            if (settings.tabOfSection(section) !== tab) continue;
+
             if (title !== undefined) {
                 result.push({ isHeader: true, isLink: false, title: title });
             }
@@ -49,7 +74,7 @@ Item {
 
             // the remapper is a screen, not a value, so it sits right after
             // the Controls group as a link row
-            if (key === 'largeTapTargets') {
+            if (key === 'tapTargetSize') {
                 result.push({ isHeader: false, isLink: true, link: 'remap', title: 'Remap Buttons' });
             }
         }
@@ -58,12 +83,45 @@ Item {
         // row at the end of this list that slides PlatformsPane.qml in from
         // the right. Skipped entirely when there's nothing to reorder, so we
         // never show an empty heading.
-        if (platformCount > 0) {
+        // (the last tab: Library, which also ends with the reset row)
+        if (tab === lastTab && platformCount > 0) {
             result.push({ isHeader: true, isLink: false, title: 'Reorder' });
             result.push({ isHeader: false, isLink: true, title: 'Platforms' });
         }
 
+        // one row at the very end of the last tab puts every setting back to its default
+        if (tab === lastTab) {
+            result.push({ isHeader: true, isLink: false, title: 'Reset' });
+            result.push({ isHeader: false, isLink: false, isReset: true, key: '#reset:*',
+                          title: 'Reset All Settings to Defaults' });
+        }
+
         return result;
+    }
+
+    // Reset to Defaults asks twice: the first press on a reset row changes
+    // its label, a second one within a few seconds does it
+    property string confirmKey: '';
+
+    Timer {
+        id: confirmTimer;
+
+        interval: 3500;
+        onTriggered: confirmKey = '';
+    }
+
+    // returns true once a reset has really been done
+    function requestReset(row) {
+        if (confirmKey === row.key) {
+            confirmKey = '';
+            confirmTimer.stop();
+            settings.resetAll();
+            return true;
+        }
+
+        confirmKey = row.key;
+        confirmTimer.restart();
+        return false;
     }
 
     // whether there is a real (non-header) row in that direction
@@ -100,6 +158,7 @@ Item {
     // rows above it have changed.
     function rowKey(row) {
         if (row === undefined || row.isHeader) return '';
+        if (row.isReset) return row.key;
         return row.isLink ? '#' + (row.link ?? 'platforms') : row.key;
     }
 
@@ -140,11 +199,17 @@ Item {
 
         let index = -1;
 
-        for (let i = 0; i < rowModel.length; i++) {
+        for (let i = 0; i < rowModel.length && currentKey !== ''; i++) {
             if (rowKey(rowModel[i]) === currentKey) {
                 index = i;
                 break;
             }
+        }
+
+        // a new tab starts on its first selectable row
+        if (index === -1 && currentKey === '') {
+            index = 0;
+            while (index < rowModel.length - 1 && rowModel[index].isHeader) index++;
         }
 
         // the row the user was on no longer exists; fall back to the nearest
@@ -181,12 +246,11 @@ Item {
         width: parent.width - 40; // minus the margins
         height: parent.height - 24;
         clip: true;
-        // with Swipe Paging on, the pager at the bottom of this file takes
-        // over: a swipe selects the next or previous setting, and the list
-        // bounces at either end
-        interactive: !settingsPager.paging;
+        // Keep the ListView interactive so touch drags flick-scroll the
+        // settings naturally, independently of the Swipe Paging preference.
+        interactive: true;
         transform: Translate { y: settingsPager.offset; }
-        highlightMoveDuration: 0;
+        highlightMoveDuration: 0 * theme.motionScale;
         preferredHighlightBegin: itemHeight - 12; // height of an item minus top margin
         preferredHighlightEnd: height - (itemHeight + 12); // height of an item plus bottom margin
         // "height", not "parent.height": this range is measured inside the
@@ -234,25 +298,25 @@ Item {
 
         // flat, edge-to-edge selection bar (Flat Ozone style); hidden while
         // resting on a (non-selectable) section header row
-        highlight: Rectangle {
+        highlight: Themes.RowHighlight {
             visible: active
                 && settingsListView.currentIndex >= 0
                 && settingsListView.currentIndex < rowModel.length
                 && !rowModel[settingsListView.currentIndex].isHeader;
-            color: theme.current.highlightColor;
-            radius: 0;
+            stripeOnBar: true;
             width: settingsListView.width;
+        }
+    }
 
-            Rectangle {
-                // accent-colored indicator on the focused row's leading edge
-                width: 4;
-                color: theme.current.accentColor;
-                anchors {
-                    left: parent.left;
-                    top: parent.top;
-                    bottom: parent.bottom;
-                }
-            }
+    // Scroll Indicator
+    Swipe.ScrollThumb {
+        target: settingsListView;
+
+        anchors {
+            right: settingsListView.right;
+            rightMargin: 3;
+            top: settingsListView.top;
+            bottom: settingsListView.bottom;
         }
     }
 
@@ -282,6 +346,7 @@ Item {
                     // swapping models out from under its delegates
                     if (!modelData) return null;
                     if (modelData.isHeader) return sectionHeaderRow;
+                    if (modelData.isReset) return resetRow;
                     if (modelData.isLink) return linkRow;
                     return settingRow;
                 }
@@ -291,6 +356,17 @@ Item {
                 id: sectionHeaderRow;
 
                 SettingsSectionHeader { title: modelData.title; }
+            }
+
+            Component {
+                id: resetRow;
+
+                SettingsLinkItem {
+                    title: confirmKey === modelData.key ? 'Press again to confirm' : modelData.title;
+                    glyph: '\u21BA';
+                    glyphSize: .45;
+                    warn: confirmKey === modelData.key;
+                }
             }
 
             Component {
@@ -322,7 +398,8 @@ Item {
 
         horizontal: false;
         follow: false;
-        viewActive: !settingsRoot.platformsOpen && !settingsRoot.remapOpen;
+        // Settings uses native ListView touch scrolling, not one-row paging.
+        viewActive: false;
         canGo: function(step) { return canMove(step); }
         onStepRequested: {
             const prevIndex = settingsListView.currentIndex;
@@ -336,7 +413,7 @@ Item {
     // would otherwise ignore the wheel altogether
     Swipe.WheelScroller {
         view: settingsListView;
-        active: settingsPager.enabledPaging;
+        active: true;
         pixelsPerNotch: itemHeight * 1.5;
         onScrolled: settingsListView.wheelTime = Date.now();
     }

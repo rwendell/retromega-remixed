@@ -22,6 +22,7 @@ Item {
         if (remapOpen) return 'Change';
         if (platformsOpen) return platformsPane.grabbed ? 'Drop' : 'Grab';
         if (currentRow === undefined || currentRow.isHeader) return 'Select';
+        if (currentRow.isReset) return settingsScroll.confirmKey === currentRow.key ? 'Confirm' : 'Reset';
         if (currentRow.isLink) return 'Open';
         // grayed-out row: Accept is a no-op here, so don't promise otherwise.
         // The Display Mode and the All Games toggle are passed in explicitly
@@ -134,7 +135,7 @@ Item {
     function stepCurrentRow(step) {
         const row = settingsScroll.rowModel[settingsScroll.settingsListView.currentIndex];
 
-        if (row === undefined || row.isHeader || row.isLink) return false;
+        if (row === undefined || row.isHeader || row.isLink || row.isReset) return false;
         if (settings.type(row.key) !== 'select') return false;
         if (!settings.isRelevant(row.key, settingsScroll.displayMode, showAllGamesSetting)) return false;
 
@@ -201,7 +202,13 @@ Item {
 
         // rows that don't apply to the current Display Mode are shown grayed
         // out rather than hidden, so activating one has to be a no-op
-        if (!row.isLink && !settings.isRelevant(row.key)) return;
+        if (!row.isLink && !row.isReset && !settings.isRelevant(row.key)) return;
+
+        if (row.isReset) {
+            if (settingsScroll.requestReset(row)) sounds.back();
+            else if (!muteSound) sounds.nav();
+            return;
+        }
 
         if (row.isLink) {
             if (row.link === 'remap') openRemap();
@@ -253,6 +260,19 @@ Item {
             onAcceptPressed();
         }
 
+        // the shoulder buttons step through the tabs
+        if (theme.isPrevPage(event) && !platformsOpen && !remapOpen) {
+            event.accepted = true;
+            settingsScroll.changeTab(-1);
+            sounds.nav();
+        }
+
+        if (theme.isNextPage(event) && !platformsOpen && !remapOpen) {
+            event.accepted = true;
+            settingsScroll.changeTab(1);
+            sounds.nav();
+        }
+
         // the remap panel owns the action buttons while it is open; only
         // Cancel closes it, so pressing the button being remapped does not
         // drop the user back to the collection screen
@@ -276,6 +296,21 @@ Item {
         anchors.fill: parent;
     }
 
+    SettingsTabs {
+        id: settingsTabs;
+
+        current: settingsScroll.tab;
+        height: settingsHeader.height * .62;
+        // (not while the Platforms panel is open, which has the screen's input)
+        onPicked: { if (!settingsRoot.platformsOpen && !settingsRoot.remapOpen) settingsScroll.setTab(index); }
+
+        anchors {
+            top: settingsHeader.bottom;
+            left: parent.left;
+            right: parent.right;
+        }
+    }
+
     SettingsScroll {
         id: settingsScroll;
 
@@ -284,7 +319,7 @@ Item {
         active: !settingsRoot.platformsOpen && !settingsRoot.remapOpen;
 
         anchors {
-            top: settingsHeader.bottom;
+            top: settingsTabs.bottom;
             bottom: settingsFooter.top;
             left: parent.left;
             right: parent.right;
@@ -299,14 +334,14 @@ Item {
         visible: opacity > 0;
 
         anchors {
-            top: settingsHeader.bottom;
+            top: settingsTabs.bottom;
             bottom: settingsFooter.top;
             left: parent.left;
             right: parent.right;
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: 220; easing.type: Easing.OutCubic; }
+            NumberAnimation { duration: 220 * theme.motionScale; easing.type: Easing.OutCubic; }
         }
 
         MouseArea {
@@ -333,7 +368,7 @@ Item {
         }
 
         anchors {
-            top: settingsHeader.bottom;
+            top: settingsTabs.bottom;
             bottom: settingsFooter.top;
         }
     }
@@ -348,11 +383,11 @@ Item {
         visible: x < parent.width;
 
         Behavior on x {
-            NumberAnimation { duration: 220; easing.type: Easing.OutCubic; }
+            NumberAnimation { duration: 220 * theme.motionScale; easing.type: Easing.OutCubic; }
         }
 
         anchors {
-            top: settingsHeader.bottom;
+            top: settingsTabs.bottom;
             bottom: settingsFooter.top;
         }
     }
@@ -365,13 +400,17 @@ Item {
         buttons: {
             const accept = { title: acceptLabel, key: theme.buttonGuide.accept, square: false, sigValue: 'accept' };
             const back = { title: 'Back', key: theme.buttonGuide.cancel, square: false, sigValue: 'cancel' };
+            const prevTab = { title: 'Prev Tab', key: theme.buttonGuide.prevPage, square: true, sigValue: 'prevTab', visible: !remapOpen };
+            const nextTab = { title: 'Next Tab', key: theme.buttonGuide.nextPage, square: true, sigValue: 'nextTab', visible: !remapOpen };
 
-            return theme.xboxMode ? [accept, back] : [back, accept];
+            return theme.xboxMode ? [accept, back, prevTab, nextTab] : [back, accept, prevTab, nextTab];
         }
 
         onFooterButtonClicked: {
             if (sigValue === 'accept') onAcceptPressed();
             if (sigValue === 'cancel') onCancelPressed();
+            if (sigValue === 'prevTab' && !platformsOpen && !remapOpen) { settingsScroll.changeTab(-1); sounds.nav(); }
+            if (sigValue === 'nextTab' && !platformsOpen && !remapOpen) { settingsScroll.changeTab(1); sounds.nav(); }
         }
     }
 
