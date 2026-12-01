@@ -1,6 +1,6 @@
 # Local changes (not upstream)
 
-Fork: https://github.com/rwendell/retromega-neo, branch `homelab`. Upstream is
+Fork: https://github.com/rwendell/retromega-neo-remixed, branch `homelab`. Upstream is
 `hazem-abdelghani/retromega-neo` (this tree is based on v1.1.0).
 
 - Kissa colour schemes: Latte and Macchiato, from rwendell/kissa's base16
