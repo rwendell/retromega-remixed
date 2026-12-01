@@ -1,7 +1,7 @@
 ![Retro Mega Neo](.meta/Logo/Retro-Mega-Neo-Logo.png)
 # Retro Mega Neo
 
-> **This is the `remixed` fork** (`rwendell/retromega-neo-remixed`, branch `homelab`). It adds the Kissa
+> **This is the `remixed` fork** (`rwendell/retromega-remixed`, branch `homelab`). It adds the Kissa
 > Latte/Macchiato themes, a controller button remapper, and scrolling in the full description. See
 > [LOCAL-CHANGES.md](LOCAL-CHANGES.md). Install it as the `retromega-neo` folder in your Pegasus themes
 > directory.
