@@ -1,12 +1,25 @@
 # Local changes (not upstream)
 
+Fork: https://github.com/rwendell/retromega-neo, branch `homelab`. Upstream is
+`hazem-abdelghani/retromega-neo` (this tree is based on v1.1.0).
+
+- Kissa colour schemes: Latte and Macchiato, from rwendell/kissa's base16
+  palettes. Selectable as **Latte** and **Macchiato** under Theme.
+- Settings > Controls > **Remap Buttons**: remaps X/Y, LB/RB and LT/RT. A/B,
+  the d-pad and analog sticks are fixed. The mapping is a permutation stored in
+  `api.memory.buttonMap`; assigning a role swaps it with the button that had it.
+- The full description ("MORE") scrolls with the mouse wheel, Page Up/Page
+  Down, and by holding the pointer in the top/bottom 12% edge. Plasma Bigscreen
+  maps the right stick to the pointer, so pushing it to an edge scrolls; the
+  stick itself is not a theme-visible axis.
 - Native badge: games with `x-native: true` in their Pegasus metadata show a
   `NATIVE` badge in the Details metadata column. `theme.isNative(game)` reads
   `game.extra.native`, which Pegasus exposes from the `x-native` field.
 - The visible "Attract" labels are renamed to "Demo" in the footer and the
   settings row. Internal keys and the `attract` view id are unchanged.
 - Demo mode is still manual (LT/L2). It is not an idle screensaver.
-- Patch backup: /srv/games/_backups/20261129/retromega-neo-local.patch
+- Patch backup: /srv/games/_backups/20261129/retromega-neo-local.patch (older
+  local changes); the fork's `homelab` branch is the current source of truth.
 - PlayStation 4 collection art: `devices/ps4.png` is the official
   DualShock 4 product image from PlayStation, `icons/ps4.png` is the same
   image squared, and `collections/ps4.png` is the official PS4 wordmark

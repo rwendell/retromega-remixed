@@ -47,7 +47,7 @@ Item {
         'displayMode': ['list', 'sidebar', 'grid', 'gallery'],
         'cardsSize': ['small', 'medium', 'large'],
         'fontSize': ['large', 'medium', 'small'],
-        'colorTheme': ['light', 'dark', 'black', 'sapphire', 'ruby', 'emerald', 'amethyst', 'amber', 'aquamarine', 'diamond'],
+        'colorTheme': ['light', 'dark', 'black', 'sapphire', 'ruby', 'emerald', 'amethyst', 'amber', 'aquamarine', 'diamond', 'latte', 'macchiato'],
         'accentColor': ['default', 'blue', 'green', 'orange', 'red', 'purple', 'pink', 'yellow'],
         'overscan': ['off', '2', '4', '6', '8'],
         'controllerLayout': ['switch', 'xbox', 'playstation'],
@@ -61,7 +61,7 @@ Item {
         'colorTheme': {
             'light': 'Light', 'dark': 'Dark', 'black': 'Black', 'sapphire': 'Sapphire', 'ruby': 'Ruby',
             'emerald': 'Emerald', 'amethyst': 'Amethyst', 'amber': 'Amber', 'aquamarine': 'Aquamarine',
-            'diamond': 'Diamond'
+            'diamond': 'Diamond', 'latte': 'Latte', 'macchiato': 'Macchiato'
         },
         'accentColor': { 'default': 'Default', 'blue': 'Blue', 'green': 'Green', 'orange': 'Orange', 'red': 'Red', 'purple': 'Purple', 'pink': 'Pink', 'yellow': 'Yellow' },
         // percent of the screen's width and height left empty on each side

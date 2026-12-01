@@ -46,6 +46,12 @@ Item {
                 result.push({ isHeader: true, isLink: false, title: title });
             }
             result.push({ isHeader: false, isLink: false, key: key });
+
+            // the remapper is a screen, not a value, so it sits right after
+            // the Controls group as a link row
+            if (key === 'largeTapTargets') {
+                result.push({ isHeader: false, isLink: true, link: 'remap', title: 'Remap Buttons' });
+            }
         }
 
         // the Platforms tab used to live behind a sidebar; it's now a single
@@ -94,7 +100,7 @@ Item {
     // rows above it have changed.
     function rowKey(row) {
         if (row === undefined || row.isHeader) return '';
-        return row.isLink ? '#platforms' : row.key;
+        return row.isLink ? '#' + (row.link ?? 'platforms') : row.key;
     }
 
     // the row the user is actually sitting on. Deliberately only updated for
@@ -316,7 +322,7 @@ Item {
 
         horizontal: false;
         follow: false;
-        viewActive: !settingsRoot.platformsOpen;
+        viewActive: !settingsRoot.platformsOpen && !settingsRoot.remapOpen;
         canGo: function(step) { return canMove(step); }
         onStepRequested: {
             const prevIndex = settingsListView.currentIndex;

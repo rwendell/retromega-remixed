@@ -14,10 +14,12 @@ Item {
     // While that panel is open it takes all the input; the list behind it is
     // left exactly where it was.
     property bool platformsOpen: false;
+    property bool remapOpen: false;
 
     readonly property var currentRow: settingsScroll.rowModel[settingsScroll.settingsListView.currentIndex];
 
     readonly property string acceptLabel: {
+        if (remapOpen) return 'Change';
         if (platformsOpen) return platformsPane.grabbed ? 'Drop' : 'Grab';
         if (currentRow === undefined || currentRow.isHeader) return 'Select';
         if (currentRow.isLink) return 'Open';
@@ -52,6 +54,17 @@ Item {
         sounds.back();
     }
 
+    function openRemap() {
+        buttonRemapPane.load();
+        remapOpen = true;
+        sounds.forward();
+    }
+
+    function closeRemap() {
+        remapOpen = false;
+        sounds.back();
+    }
+
     // Leaving Settings always lands on the Collection Screen, whichever screen
     // it was opened from - deliberately NOT previousView, so changing Display
     // Mode and backing out can't drop you onto a game list laid out for the
@@ -74,6 +87,11 @@ Item {
     Keys.onUpPressed: {
         event.accepted = true;
 
+        if (remapOpen) {
+            if (buttonRemapPane.moveCurrent(-1)) sounds.nav();
+            return;
+        }
+
         if (platformsOpen) {
             if (platformsPane.moveCurrent(-1)) sounds.nav();
             return;
@@ -88,6 +106,11 @@ Item {
 
     Keys.onDownPressed: {
         event.accepted = true;
+
+        if (remapOpen) {
+            if (buttonRemapPane.moveCurrent(1)) sounds.nav();
+            return;
+        }
 
         if (platformsOpen) {
             if (platformsPane.moveCurrent(1)) sounds.nav();
@@ -126,6 +149,12 @@ Item {
     Keys.onLeftPressed: {
         event.accepted = true;
 
+        if (remapOpen) {
+            buttonRemapPane.cycleRole(-1);
+            sounds.nav();
+            return;
+        }
+
         if (platformsOpen) {
             if (!platformsPane.grabbed) closePlatforms();
             return;
@@ -137,10 +166,17 @@ Item {
     Keys.onRightPressed: {
         event.accepted = true;
 
+        if (remapOpen) {
+            buttonRemapPane.cycleRole(1);
+            sounds.nav();
+            return;
+        }
+
         if (platformsOpen) return;
 
         if (currentRow !== undefined && currentRow.isLink) {
-            openPlatforms();
+            if (currentRow.link === 'remap') openRemap();
+            else openPlatforms();
             return;
         }
 
@@ -148,6 +184,12 @@ Item {
     }
 
     function onAcceptPressed(muteSound = false) {
+        if (remapOpen) {
+            buttonRemapPane.cycleRole(1);
+            if (!muteSound) sounds.nav();
+            return;
+        }
+
         if (platformsOpen) {
             platformsPane.toggleGrab();
             if (!muteSound) sounds.nav();
@@ -162,7 +204,8 @@ Item {
         if (!row.isLink && !settings.isRelevant(row.key)) return;
 
         if (row.isLink) {
-            openPlatforms();
+            if (row.link === 'remap') openRemap();
+            else openPlatforms();
             return;
         }
 
@@ -171,6 +214,11 @@ Item {
     }
 
     function onCancelPressed() {
+        if (remapOpen) {
+            closeRemap();
+            return;
+        }
+
         if (platformsOpen) {
             closePlatforms();
             return;
@@ -205,7 +253,10 @@ Item {
             onAcceptPressed();
         }
 
-        if (api.keys.isDetails(event)) {
+        // the remap panel owns the action buttons while it is open; only
+        // Cancel closes it, so pressing the button being remapped does not
+        // drop the user back to the collection screen
+        if (!remapOpen && theme.isDetails(event)) {
             event.accepted = true;
             onCancelPressed();
         }
@@ -214,7 +265,7 @@ Item {
         // collectionList/Component.qml and gameList/Component.qml), so
         // pressing that same button again here also backs out, letting it
         // act as an open/close toggle like L2 does for Game Details.
-        if (api.keys.isFilters(event)) {
+        if (!remapOpen && theme.isFilters(event)) {
             event.accepted = true;
             onCancelPressed();
         }
@@ -230,7 +281,7 @@ Item {
 
         // the panel overlays this list rather than replacing it, so the row
         // you opened it from stays highlighted underneath
-        active: !settingsRoot.platformsOpen;
+        active: !settingsRoot.platformsOpen && !settingsRoot.remapOpen;
 
         anchors {
             top: settingsHeader.bottom;
@@ -244,7 +295,7 @@ Item {
     // anywhere outside the panel
     Rectangle {
         color: '#000000';
-        opacity: settingsRoot.platformsOpen ? 0.5 : 0;
+        opacity: (settingsRoot.platformsOpen || settingsRoot.remapOpen) ? 0.5 : 0;
         visible: opacity > 0;
 
         anchors {
@@ -260,8 +311,30 @@ Item {
 
         MouseArea {
             anchors.fill: parent;
-            enabled: settingsRoot.platformsOpen;
-            onClicked: closePlatforms();
+            enabled: settingsRoot.platformsOpen || settingsRoot.remapOpen;
+            onClicked: {
+                if (settingsRoot.remapOpen) closeRemap();
+                else closePlatforms();
+            }
+        }
+    }
+
+    ButtonRemapPane {
+        id: buttonRemapPane;
+
+        open: settingsRoot.remapOpen;
+        width: parent.width * .5;
+        // slides fully off the right edge when closed
+        x: parent.width - (open ? width : 0);
+        visible: x < parent.width;
+
+        Behavior on x {
+            NumberAnimation { duration: 220; easing.type: Easing.OutCubic; }
+        }
+
+        anchors {
+            top: settingsHeader.bottom;
+            bottom: settingsFooter.top;
         }
     }
 
