@@ -23,10 +23,15 @@ Item {
         return remapListView.height * .12 * theme.fontScale;
     }
     readonly property double headerHeight: (height - 24) * .12 * theme.fontScale * .62;
+    readonly property var psLabels: ({
+        'ps:cross': 'Cross', 'ps:circle': 'Circle',
+        'ps:square': 'Square', 'ps:triangle': 'Triangle'
+    });
 
     function buttonLabel(source) {
         const guide = theme.guideItems[theme.controllerLayout] ?? theme.guideItems['switch'];
-        return guide[source] ?? source;
+        const label = guide[source] ?? source;
+        return psLabels[label] ?? label;
     }
 
     function load() {
