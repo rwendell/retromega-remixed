@@ -1,6 +1,11 @@
 ![Retro Mega Neo](.meta/Logo/Retro-Mega-Neo-Logo.png)
 # Retro Mega Neo
 
+> **This is the `remixed` fork** (`rwendell/retromega-neo-remixed`, branch `homelab`). It adds the Kissa
+> Latte/Macchiato themes, a controller button remapper, and scrolling in the full description. See
+> [LOCAL-CHANGES.md](LOCAL-CHANGES.md). Install it as the `retromega-neo` folder in your Pegasus themes
+> directory.
+
 A clean, fast [Pegasus](https://pegasus-frontend.org) theme for handhelds, desktops and TVs. It works with a
 touchscreen, a mouse and keyboard, or a gamepad, and it has four ways to browse your library.
 
@@ -15,7 +20,7 @@ performance and stability work. Everything that changed is in [CHANGELOG.md](CHA
 
 - **Four display modes**, switched on the fly in Settings: List, Sidebar, Grid and Gallery
 - **Touch, mouse, keyboard and gamepad** all work everywhere - swipe, scroll, click, press and hold, or use the buttons
-- **Ten themes** - Light, Dark, Black, Sapphire, Ruby, Emerald, Amethyst, Amber, Aquamarine and Diamond - plus an
+- **Twelve themes** - Light, Dark, Black, Sapphire, Ruby, Emerald, Amethyst, Amber, Aquamarine, Diamond, Latte and Macchiato - plus an
   accent color of your choice
 - **Made for small screens** - big touch targets on request, three font sizes, and options that trade looks for
   speed on slow devices
