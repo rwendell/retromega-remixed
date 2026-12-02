@@ -46,6 +46,23 @@ them, scrape your library with one of these:
 
 Games without artwork still work - they show their name.
 
+### HowLongToBeat and RetroAchievements
+
+The game details can also show playtime estimates and achievement totals. They
+are optional `x-` metadata fields:
+
+```
+x-hltb-main: 35970      # seconds, main story
+x-hltb-extra: 191423    # seconds, main + extras
+x-hltb-100: 546640      # seconds, completionist
+x-ra-count: 338         # achievements
+x-ra-points: 2785       # points
+```
+
+RomM's Pegasus exporter can write these when its metadata providers are
+enabled; other scrapers can add the same lines. Missing fields simply leave the
+line out.
+
 ---
 
 ## Browse your way
