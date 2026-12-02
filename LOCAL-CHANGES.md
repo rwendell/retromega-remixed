@@ -22,8 +22,9 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
 - Demo mode is still manual (LT/L2). It is not an idle screensaver.
 - Patch backup: /srv/games/_backups/20261129/retromega-neo-local.patch (older
   local changes); the fork's `homelab` branch is the current source of truth.
-- PlayStation 4 collection art: `devices/ps4.png` is the official
-  DualShock 4 product image from PlayStation, `icons/ps4.png` is the same
-  image squared, and `collections/ps4.png` is the official PS4 wordmark
-  (white). `CollectionData.qml` lists `ps4` in `logoImages` and gives it
+- PlayStation 4 art: `devices/ps4.png` and `icons/ps4.png` are the DualShock 4
+  from Pineapple Graphics' Photoreal Controller Vectors, the same set as the
+  other device art, so they have a transparent background and match the rest.
+  `collections/ps4.png` is the official PS4 wordmark (white).
+  `CollectionData.qml` lists `ps4` in `logoImages` and gives it
   Sony/2013-2020 metadata.
