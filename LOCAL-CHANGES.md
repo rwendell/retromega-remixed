@@ -5,6 +5,8 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
 
 - Kissa colour schemes: Latte and Macchiato, from rwendell/kissa's base16
   palettes. Selectable as **Latte** and **Macchiato** under Theme.
+- Auto Light/Dark uses two user-selected themes (Daytime Theme and Night Theme)
+  from the full theme list instead of hard-coding Light/Dark.
 - Settings > Controls > **Remap Buttons**: remaps X/Y, LB/RB and LT/RT. A/B,
   the d-pad and analog sticks are fixed. The mapping is a permutation stored in
   `api.memory.buttonMap`; assigning a role swaps it with the button that had it.

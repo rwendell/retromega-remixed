@@ -77,8 +77,10 @@ The default is in **bold**.
 
 | Setting | Choices | What it does |
 |---------|---------|--------------|
-| **Theme** | **Light**, Dark, Black, High Contrast, Sapphire, Ruby, Emerald, Amethyst, Amber, Aquamarine, Diamond | The colors of the whole theme. Black is the Dark theme on pure black, for OLED screens. High Contrast is pure black, white and yellow only: white text, a yellow selected row and solid white dividers. Sapphire (blue), Ruby (red), Emerald (green), Amethyst (purple), Amber (yellow) and Aquamarine (cyan) are dark themes tinted in one color. Diamond is a light silver theme. High Contrast is pure black, white and yellow, for anyone who needs the strongest contrast. |
-| **Auto Light/Dark** | **Off**, 6am-6pm, 7am-7pm, 8am-8pm, 8am-10pm | Uses the Light theme during those hours and the Dark theme the rest of the day, instead of the Theme setting. Off uses the Theme setting. |
+| **Theme** | **Light**, Dark, Black, High Contrast, Sapphire, Ruby, Emerald, Amethyst, Amber, Aquamarine, Diamond, Latte, Macchiato | The colors of the whole theme. Black is the Dark theme on pure black, for OLED screens. High Contrast is pure black, white and yellow only: white text, a yellow selected row and solid white dividers. Sapphire (blue), Ruby (red), Emerald (green), Amethyst (purple), Amber (yellow) and Aquamarine (cyan) are dark themes tinted in one color. Diamond is a light silver theme. Latte and Macchiato are the warm Kissa light and dark palettes. |
+| **Auto Light/Dark** | **Off**, 6am-6pm, 7am-7pm, 8am-8pm, 8am-10pm | Switches to the Daytime Theme during those hours and the Night Theme the rest of the day, instead of the Theme setting. Off uses the Theme setting. |
+| **Daytime Theme** | Any theme | The theme used during the Auto Light/Dark window. |
+| **Night Theme** | Any theme | The theme used outside the Auto Light/Dark window. |
 | **Accent Color** | **Default**, Blue, Green, Orange, Red, Purple, Pink, Yellow | The highlight color for selection bars, section headings, toggles and the selected entry in the game menu. Default keeps each theme's own. |
 | **Font Color** | **Default**, Contrast, Silver, Blue, Green, Orange, Red, Purple, Pink, Yellow | The color of titles, game names and details. Contrast is white on dark themes and black on light ones. Text on the selection bar keeps its own color so it stays readable. Default keeps each theme's own. |
 | **Selection Text Color** | **Default**, White, Black, Yellow, Orange, Green, Cyan, Pink | The color of the text on the selection bar. Default keeps each theme's own. |
@@ -288,26 +290,27 @@ Off by default. Puts a small heading ("A", "B", "C"... and "#" for numbers and s
 ### Colors
 
 #### Theme
-Choice between eleven themes (press/tap the row to cycle, or use the arrows beside it):
+Choice between thirteen themes (press/tap the row to cycle, or use the arrows beside it):
 - **Light** and **Dark**
 - **Black** - the Dark theme on a pure black background, so on an OLED screen unlit areas are truly off
 - **Sapphire** (blue), **Ruby** (red), **Emerald** (green), **Amethyst** (purple), **Amber** (yellow) and **Aquamarine** (cyan) - dark themes with the backgrounds, panels, text and accent all tinted in one color
 - **Diamond** - a light theme in cool silver
 - **High Contrast** - only pure black, white and yellow: white text, a yellow selected row and solid white dividers, for the strongest contrast
+- **Latte** and **Macchiato** - the warm Kissa light and dark palettes
 
-With **Auto Light/Dark** on, the Light and Dark themes take over by time of day instead.
+With **Auto Light/Dark** on, the Daytime Theme and Night Theme take over by time of day instead.
 
 The Accent Color setting below can recolor any of them.
 
 ---
 
 #### Auto Light/Dark
-Off, or one of 6am-6pm, 7am-7pm, 8am-8pm, 8am-10pm. While on, the Light theme is used during those hours and the Dark theme the rest of the day, and the Theme setting is set aside. It checks once a minute, so the switch happens on its own while you use it. Turn it Off to go back to the Theme you chose.
+Off, or one of 6am-6pm, 7am-7pm, 8am-8pm, 8am-10pm. While on, the **Daytime Theme** is used during those hours and the **Night Theme** the rest of the day, and the Theme setting is set aside. Both themes are picked from the full theme list, so Latte by day and Macchiato by night is a valid pair. It checks once a minute, so the switch happens on its own while you use it. Turn it Off to go back to the Theme you chose.
 
 ---
 
 #### Accent Color
-Choice between Default and Blue, Green, Orange, Red, Purple, Pink or Yellow (press/tap the row to cycle). Changes the highlight color used for the selection bar and section headings in Settings, the focus border on screenshot previews and the selected entry in the game menu. Default keeps each theme's own blue. The Light theme uses deeper versions of each color so they stay readable on white.
+Choice between Default and Blue, Green, Orange, Red, Purple, Pink or Yellow (press/tap the row to cycle). Changes the highlight color used for the selection bar and section headings in Settings, the focus border on screenshot previews and the selected entry in the game menu. **Default keeps each theme's own accent**, including the Kissa blue on Latte and Macchiato. Picking a named color overrides every theme with the same palette (deeper tones on light themes, lighter tones on dark ones), so it no longer follows the theme's own accent.
 
 ---
 

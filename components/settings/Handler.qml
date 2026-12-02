@@ -7,7 +7,7 @@ Item {
         // Titles
         'longTitles', 'marqueeSpeed', 'articleStyle', 'cleanTitles', 'regionBadge', 'systemBadge', 'textWeight', 'letterHeadings',
         // Colors
-        'colorTheme', 'autoTheme', 'accentColor', 'fontColor', 'selectionTextColor',
+        'colorTheme', 'autoTheme', 'autoDayTheme', 'autoNightTheme', 'accentColor', 'fontColor', 'selectionTextColor',
         // Cards & Icons
         'artStyle', 'imageFit', 'dropShadow', 'backgroundBlur', 'favoriteMarker', 'collectionIcons', 'collectionLogos', 'logoTitles',
         // Screen
@@ -44,6 +44,18 @@ Item {
 
     function sectionTitle(key) { return sections[key]; }
 
+    // one list for the Theme row and the two Auto Light/Dark theme rows
+    readonly property var themeOptions: [
+        'light', 'dark', 'black', 'contrast', 'sapphire', 'ruby', 'emerald', 'amethyst',
+        'amber', 'aquamarine', 'diamond', 'latte', 'macchiato'
+    ];
+    readonly property var themeLabels: {
+        'light': 'Light', 'dark': 'Dark', 'black': 'Black', 'contrast': 'High Contrast',
+        'sapphire': 'Sapphire', 'ruby': 'Ruby', 'emerald': 'Emerald', 'amethyst': 'Amethyst',
+        'amber': 'Amber', 'aquamarine': 'Aquamarine', 'diamond': 'Diamond',
+        'latte': 'Latte', 'macchiato': 'Macchiato'
+    };
+
     // The Settings screen shows one tab at a time. Each tab gathers some of
     // the sections above; the last one also holds the Platforms row and the
     // reset row.
@@ -75,6 +87,8 @@ Item {
         'cardsSize': 'select',
         'fontSize': 'select',
         'colorTheme': 'select',
+        'autoDayTheme': 'select',
+        'autoNightTheme': 'select',
         'accentColor': 'select',
         'fontColor': 'select',
         'portraitMode': 'select',
@@ -115,7 +129,9 @@ Item {
         'displayMode': ['list', 'sidebar', 'grid', 'gallery'],
         'cardsSize': ['small', 'medium', 'large'],
         'fontSize': ['large', 'medium', 'small'],
-        'colorTheme': ['light', 'dark', 'black', 'contrast', 'sapphire', 'ruby', 'emerald', 'amethyst', 'amber', 'aquamarine', 'diamond', 'latte', 'macchiato'],
+        'colorTheme': themeOptions,
+        'autoDayTheme': themeOptions,
+        'autoNightTheme': themeOptions,
         'accentColor': ['default', 'blue', 'green', 'orange', 'red', 'purple', 'pink', 'yellow'],
         'fontColor': ['default', 'contrast', 'silver', 'blue', 'green', 'orange', 'red', 'purple', 'pink', 'yellow'],
         'autoTheme': ['off', '6-18', '7-19', '8-20', '8-22'],
@@ -156,12 +172,9 @@ Item {
         'displayMode': { 'list': 'List', 'sidebar': 'Sidebar', 'grid': 'Grid', 'gallery': 'Gallery' },
         'cardsSize': { 'small': 'Small', 'medium': 'Medium', 'large': 'Large' },
         'fontSize': { 'large': 'Large', 'medium': 'Medium', 'small': 'Small' },
-        'colorTheme': {
-            'light': 'Light', 'dark': 'Dark', 'black': 'Black', 'sapphire': 'Sapphire', 'ruby': 'Ruby',
-            'emerald': 'Emerald', 'amethyst': 'Amethyst', 'amber': 'Amber', 'aquamarine': 'Aquamarine',
-            'diamond': 'Diamond', 'contrast': 'High Contrast',
-            'latte': 'Latte', 'macchiato': 'Macchiato'
-        },
+        'colorTheme': themeLabels,
+        'autoDayTheme': themeLabels,
+        'autoNightTheme': themeLabels,
         'fontColor': {
             'default': 'Default', 'contrast': 'Contrast', 'silver': 'Silver', 'blue': 'Blue', 'green': 'Green',
             'orange': 'Orange', 'red': 'Red', 'purple': 'Purple', 'pink': 'Pink', 'yellow': 'Yellow'
@@ -417,6 +430,8 @@ Item {
         'dividers': true,
         'wrapLists': false,
         'autoTheme': 'off',
+        'autoDayTheme': 'light',
+        'autoNightTheme': 'dark',
         'artStyle': 'rounded',
         'rowDensity': 'normal',
         'textAlign': 'left',
@@ -498,6 +513,8 @@ Item {
         'dividers': null,
         'wrapLists': null,
         'autoTheme': null,
+        'autoDayTheme': null,
+        'autoNightTheme': null,
         'artStyle': null,
         'rowDensity': null,
         'textAlign': null,
@@ -575,6 +592,8 @@ Item {
         'dividers': [],
         'wrapLists': [],
         'autoTheme': [],
+        'autoDayTheme': [],
+        'autoNightTheme': [],
         'artStyle': [],
         'rowDensity': [],
         'textAlign': [],
@@ -650,6 +669,8 @@ Item {
         'dividers': 'Divider Lines',
         'wrapLists': 'Wrap Around Lists',
         'autoTheme': 'Auto Light/Dark',
+        'autoDayTheme': 'Daytime Theme',
+        'autoNightTheme': 'Night Theme',
         'artStyle': 'Cover Art Style',
         'rowDensity': 'Row Density',
         'textAlign': 'List Text Alignment',

@@ -232,6 +232,9 @@ Item {
     // chosen Theme is used
     property string chosenTheme: 'light';
     property string autoWindow: 'off';
+    // which themes the schedule uses; both default to the built-in pair
+    property string autoDayTheme: 'light';
+    property string autoNightTheme: 'dark';
 
     function applyTheme() {
         let name = chosenTheme;
@@ -240,7 +243,7 @@ Item {
             const hours = autoWindow.split('-').map(Number);
             const hour = new Date().getHours();
 
-            name = (hour >= hours[0] && hour < hours[1]) ? 'light' : 'dark';
+            name = (hour >= hours[0] && hour < hours[1]) ? autoDayTheme : autoNightTheme;
         }
 
         current = themesByName[name] ?? lightTheme;
@@ -255,6 +258,16 @@ Item {
         autoWindow = value ?? 'off';
         applyTheme();
         autoThemeTimer.running = autoWindow !== 'off';
+    }
+
+    function setAutoDayTheme(value) {
+        autoDayTheme = themesByName[value] ? value : 'light';
+        applyTheme();
+    }
+
+    function setAutoNightTheme(value) {
+        autoNightTheme = themesByName[value] ? value : 'dark';
+        applyTheme();
     }
 
     // Burn-in Protection: every couple of minutes the layout steps to the
@@ -593,6 +606,8 @@ Item {
         settings.addCallback('selectionTextColor', setSelectionTextColor);
         settings.addCallback('countStyle', setCountStyle);
         settings.addCallback('autoTheme', setAutoTheme);
+        settings.addCallback('autoDayTheme', setAutoDayTheme);
+        settings.addCallback('autoNightTheme', setAutoNightTheme);
         settings.addCallback('rowDensity', setRowDensity);
         settings.addCallback('textAlign', setTextAlign);
         settings.addCallback('favoriteMarker', setFavoriteMarker);

@@ -121,7 +121,7 @@ The full list of controls is in [CONTROLS.md](CONTROLS.md).
 | **Type to Jump**, **Page Transitions** | Press a letter on a keyboard to jump; slide, fade or no transition for panels |
 | **Long Titles**, **Confirm Before Launching** | Scroll, cut or wrap long titles; ask before a game launches |
 | **Wrap Around Lists**, **Shoulder Button Jump** | Loop past the ends of a list; jump 1, 5 or 10 games with L1/R1 |
-| **Auto Light/Dark** | Light by day, Dark by night, on a schedule |
+| **Auto Light/Dark** | Pick a Daytime Theme and Night Theme; switches on a schedule |
 | **Artwork shadow** | On or off |
 
 Settings are grouped into tabs (Layout, Titles, Colors, Cards, Display, Controls, Media and Library), and every setting is explained in [SETTINGS.md](SETTINGS.md).
