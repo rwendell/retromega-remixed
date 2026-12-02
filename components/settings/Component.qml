@@ -284,14 +284,15 @@ Item {
             onAcceptPressed();
         }
 
-        // the shoulder buttons step through the tabs
-        if (theme.isPrevPage(event) && !platformsOpen && !remapOpen) {
+        // Settings tabs are always the native bumpers, never the remapped
+        // roles: triggers stay free for the remapper and page jumps.
+        if (api.keys.isPrevPage(event) && !platformsOpen && !remapOpen) {
             event.accepted = true;
             settingsScroll.changeTab(-1);
             sounds.nav();
         }
 
-        if (theme.isNextPage(event) && !platformsOpen && !remapOpen) {
+        if (api.keys.isNextPage(event) && !platformsOpen && !remapOpen) {
             event.accepted = true;
             settingsScroll.changeTab(1);
             sounds.nav();
@@ -424,8 +425,9 @@ Item {
         buttons: {
             const accept = { title: acceptLabel, key: theme.buttonGuide.accept, square: false, sigValue: 'accept' };
             const back = { title: 'Back', key: theme.buttonGuide.cancel, square: false, sigValue: 'cancel' };
-            const prevTab = { title: 'Prev Tab', key: theme.buttonGuide.prevPage, square: true, sigValue: 'prevTab', visible: !remapOpen };
-            const nextTab = { title: 'Next Tab', key: theme.buttonGuide.nextPage, square: true, sigValue: 'nextTab', visible: !remapOpen };
+            const guide = theme.guideItems[theme.controllerLayout] ?? theme.guideItems['switch'];
+            const prevTab = { title: 'Prev Tab', key: guide.prevPage, square: true, sigValue: 'prevTab', visible: !remapOpen };
+            const nextTab = { title: 'Next Tab', key: guide.nextPage, square: true, sigValue: 'nextTab', visible: !remapOpen };
 
             return theme.xboxMode ? [accept, back, prevTab, nextTab] : [back, accept, prevTab, nextTab];
         }
