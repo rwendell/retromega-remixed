@@ -19,7 +19,8 @@ Item {
     readonly property var currentRow: settingsScroll.rowModel[settingsScroll.settingsListView.currentIndex];
 
     readonly property string acceptLabel: {
-        if (remapOpen) return 'Change';
+        if (remapOpen && buttonRemapPane.capturing) return 'Press a button';
+        if (remapOpen) return 'Assign';
         if (platformsOpen) return platformsPane.grabbed ? 'Drop' : 'Grab';
         if (currentRow === undefined || currentRow.isHeader) return 'Select';
         if (currentRow.isReset) return settingsScroll.confirmKey === currentRow.key ? 'Confirm' : 'Reset';
@@ -62,6 +63,7 @@ Item {
     }
 
     function closeRemap() {
+        buttonRemapPane.cancelCapture();
         remapOpen = false;
         sounds.back();
     }
@@ -88,6 +90,8 @@ Item {
     Keys.onUpPressed: {
         event.accepted = true;
 
+        if (remapOpen && buttonRemapPane.capturing) return;
+
         if (remapOpen) {
             if (buttonRemapPane.moveCurrent(-1)) sounds.nav();
             return;
@@ -107,6 +111,8 @@ Item {
 
     Keys.onDownPressed: {
         event.accepted = true;
+
+        if (remapOpen && buttonRemapPane.capturing) return;
 
         if (remapOpen) {
             if (buttonRemapPane.moveCurrent(1)) sounds.nav();
@@ -150,11 +156,9 @@ Item {
     Keys.onLeftPressed: {
         event.accepted = true;
 
-        if (remapOpen) {
-            buttonRemapPane.cycleRole(-1);
-            sounds.nav();
-            return;
-        }
+        if (remapOpen && buttonRemapPane.capturing) return;
+
+        if (remapOpen) return;
 
         if (platformsOpen) {
             if (!platformsPane.grabbed) closePlatforms();
@@ -167,11 +171,9 @@ Item {
     Keys.onRightPressed: {
         event.accepted = true;
 
-        if (remapOpen) {
-            buttonRemapPane.cycleRole(1);
-            sounds.nav();
-            return;
-        }
+        if (remapOpen && buttonRemapPane.capturing) return;
+
+        if (remapOpen) return;
 
         if (platformsOpen) return;
 
@@ -186,8 +188,10 @@ Item {
 
     function onAcceptPressed(muteSound = false) {
         if (remapOpen) {
-            buttonRemapPane.cycleRole(1);
-            if (!muteSound) sounds.nav();
+            if (!buttonRemapPane.capturing) {
+                buttonRemapPane.startCaptureCurrent();
+                if (!muteSound) sounds.nav();
+            }
             return;
         }
 
@@ -222,7 +226,8 @@ Item {
 
     function onCancelPressed() {
         if (remapOpen) {
-            closeRemap();
+            if (buttonRemapPane.capturing) buttonRemapPane.cancelCapture();
+            else closeRemap();
             return;
         }
 
@@ -245,8 +250,27 @@ Item {
         onClicked: onCancelPressed();
     }
 
+    // Triggers are read as digital keys, never as analog axes. Some pad
+    // stacks only emit the trigger on release, so capture accepts both.
+    Keys.onReleased: {
+        if (event.isAutoRepeat) return;
+
+        if (remapOpen && buttonRemapPane.capturing) {
+            event.accepted = true;
+            buttonRemapPane.handleCapture(event);
+        }
+    }
+
     Keys.onPressed: {
         if (event.isAutoRepeat) {
+            return;
+        }
+
+        // capture reads the digital key event; triggers arrive as buttons,
+        // never as analog axis values
+        if (remapOpen && buttonRemapPane.capturing) {
+            event.accepted = true;
+            buttonRemapPane.handleCapture(event);
             return;
         }
 

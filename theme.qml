@@ -22,7 +22,6 @@ FocusScope {
     property int currentCollectionIndex: -1;
     property var currentCollection;
     property string currentShortName;
-    onCurrentShortNameChanged: theme.setActiveCollection(currentShortName);
     property var currentGameList;
     property int currentGameIndex: -1;
     property var currentGame;
@@ -132,11 +131,6 @@ FocusScope {
     }
 
     onCurrentViewChanged: {
-        theme.setCollectionControlsActive(
-            currentView === 'gameList' || currentView === 'gameDetails' ||
-            currentView === 'attract' || currentView === 'sorting'
-        );
-
         for (let i = 0; i < currentViewCallbacks.length; i++) {
             currentViewCallbacks[i](currentView);
         }

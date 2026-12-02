@@ -1,21 +1,17 @@
 import QtQuick 2.15
 
-// Slide-in panel for remapping the six non-protected buttons. Accept/cancel
-// and the d-pad/analog stick are not listed: navigation always stays where
-// the pad puts it, so only the action buttons move. Changes save immediately
-// to api.memory as 'buttonMap' (global) or 'buttonMapsByCollection' (one
-// override per system).
+// Slide-in panel for remapping the six non-protected buttons. Accept starts
+// listening, then the next controller button pressed is assigned to the
+// highlighted action. Accept/cancel and the d-pad/analog stick are not
+// remappable; they stay where the pad puts them.
 Item {
     id: remapRoot;
 
     property bool open: false;
-    // false = All systems, true = the collection currently being browsed
-    property bool scopeCollection: false;
+    property string captureRole: '';
 
-    readonly property var sources: theme.remapSources;
-    readonly property var rows: [{ scope: true }].concat(
-        theme.remapSources.map(function (source) { return { scope: false, source: source }; })
-    );
+    readonly property bool capturing: captureRole !== '';
+    readonly property var roles: theme.remapRoles;
     readonly property var roleLabels: ({
         details: 'Favorite / More',
         filters: 'Settings / Art',
@@ -24,70 +20,78 @@ Item {
         pageUp: 'Details',
         pageDown: 'Search'
     });
-
-    property double itemHeight: {
-        return remapListView.height * .12 * theme.fontScale;
-    }
-    readonly property double headerHeight: (height - 24) * .12 * theme.fontScale * .62;
+    readonly property var actionOrder: [
+        'pageUp', 'pageDown', 'prevPage', 'nextPage', 'details', 'filters'
+    ];
     readonly property var psLabels: ({
         'ps:cross': 'Cross', 'ps:circle': 'Circle',
         'ps:square': 'Square', 'ps:triangle': 'Triangle'
     });
 
-    function buttonLabel(source) {
-        const guide = theme.guideItems[theme.controllerLayout] ?? theme.guideItems['switch'];
-        const label = guide[source] ?? source;
+    property double itemHeight: {
+        return remapListView.height * .12 * theme.fontScale;
+    }
+    readonly property double headerHeight: (height - 24) * .12 * theme.fontScale * .62;
+
+    function buttonFor(role) {
+        const label = theme.buttonGuide[role] ?? '';
         return psLabels[label] ?? label;
     }
 
-    function scopeLabel() {
-        return scopeCollection && theme.activeCollection !== ''
-            ? 'This system (' + theme.activeCollection + ')'
-            : 'All systems';
-    }
-
     function load() {
-        scopeCollection = theme.activeCollection !== '';
+        captureRole = '';
         remapListView.currentIndex = 0;
         remapListView.positionViewAtBeginning();
     }
 
     function moveCurrent(step) {
-        const index = Math.max(0, Math.min(rows.length - 1, remapListView.currentIndex + step));
+        const index = Math.max(0, Math.min(actionOrder.length - 1, remapListView.currentIndex + step));
         if (index === remapListView.currentIndex) return false;
 
         remapListView.currentIndex = index;
         return true;
     }
 
-    function toggleScope() {
-        if (theme.activeCollection === '') {
-            scopeCollection = false;
-            return;
-        }
-        scopeCollection = !scopeCollection;
+    function currentRole() {
+        return actionOrder[remapListView.currentIndex] ?? '';
     }
 
-    // cycle the highlighted button through the roles; setButtonRole swaps
-    // with the button that currently owns the role
-    function cycleRole(step) {
-        const row = rows[remapListView.currentIndex];
-        if (row === undefined) return;
-        if (row.scope) {
-            toggleScope();
+    function startCaptureCurrent() {
+        captureRole = currentRole();
+        sounds.forward();
+    }
+
+    function cancelCapture() {
+        if (!capturing) return;
+        captureRole = '';
+        sounds.back();
+    }
+
+    function sourceOf(event) {
+        if (api.keys.isDetails(event)) return 'details';
+        if (api.keys.isFilters(event)) return 'filters';
+        if (api.keys.isPrevPage(event)) return 'prevPage';
+        if (api.keys.isNextPage(event)) return 'nextPage';
+        if (api.keys.isPageUp(event)) return 'pageUp';
+        if (api.keys.isPageDown(event)) return 'pageDown';
+        return '';
+    }
+
+    function handleCapture(event) {
+        if (!capturing) return;
+
+        if (api.keys.isCancel(event)) {
+            cancelCapture();
             return;
         }
 
-        const source = row.source;
-        const role = theme.activeButtonMap[source];
-        const index = theme.remapRoles.indexOf(role);
-        const next = theme.remapRoles[(index + step + theme.remapRoles.length) % theme.remapRoles.length];
+        const source = sourceOf(event);
+        if (source === '') return;
 
-        if (scopeCollection && theme.activeCollection !== '') {
-            theme.setCollectionButtonRole(theme.activeCollection, source, next);
-        } else {
-            theme.setButtonRole(source, next);
-        }
+        const role = captureRole;
+        captureRole = '';
+        theme.setButtonRole(source, role);
+        sounds.nav();
     }
 
     Rectangle {
@@ -123,7 +127,9 @@ Item {
     Text {
         id: note;
 
-        text: 'A/B and navigation stay fixed.';
+        text: remapRoot.capturing
+            ? 'Press a controller button…'
+            : 'A/B and navigation stay fixed.';
         color: theme.current.blurTextColor;
         opacity: 0.6;
         elide: Text.ElideRight;
@@ -147,7 +153,7 @@ Item {
     ListView {
         id: remapListView;
 
-        model: remapRoot.rows;
+        model: remapRoot.actionOrder;
         delegate: remapDelegate;
         clip: true;
         highlightMoveDuration: 0;
@@ -192,11 +198,10 @@ Item {
             height: Math.max(1, remapRoot.itemHeight);
 
             readonly property bool isCurrent: remapListView.currentIndex === index;
+            readonly property bool isCapturing: remapRoot.capturing && remapRoot.captureRole === modelData;
 
             Text {
-                id: buttonName;
-
-                text: modelData.scope ? 'Apply to' : remapRoot.buttonLabel(modelData.source);
+                text: remapRoot.roleLabels[modelData] ?? modelData;
                 verticalAlignment: Text.AlignVCenter;
                 color: isCurrent ? theme.current.focusTextColor : theme.current.blurTextColor;
                 height: parent.height;
@@ -210,20 +215,18 @@ Item {
                 anchors {
                     left: parent.left;
                     leftMargin: 20;
-                    right: actionName.left;
+                    right: valueText.left;
                     rightMargin: 12;
                 }
             }
 
             Text {
-                id: actionName;
+                id: valueText;
 
-                text: modelData.scope
-                    ? remapRoot.scopeLabel()
-                    : (remapRoot.roleLabels[theme.activeButtonMap[modelData.source]] ?? '');
+                text: isCapturing ? 'Press…' : remapRoot.buttonFor(modelData);
                 verticalAlignment: Text.AlignVCenter;
                 horizontalAlignment: Text.AlignRight;
-                color: theme.current.accentColor;
+                color: isCapturing ? theme.current.accentColor : theme.current.blurTextColor;
                 height: parent.height;
 
                 font {
