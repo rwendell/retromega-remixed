@@ -1,5 +1,5 @@
-![Retro Mega Neo Remixed](.meta/logo/Retro-Mega-Neo-Logo.png)
-# Retro Mega Neo Remixed
+![Retromega Remix](.meta/logo/Retro-Mega-Neo-Logo.png)
+# Retromega Remix
 
 > **This is the `remixed` fork** (`rwendell/retromega-remixed`, branch `homelab`). It adds the Kissa
 > Latte/Macchiato themes, a controller button remapper, and scrolling in the full description. See
@@ -33,7 +33,7 @@ performance and stability work. Everything that changed is in [CHANGELOG.md](CHA
 1. Download the latest release and extract it into your Pegasus
    [theme directory](http://pegasus-frontend.org/docs/user-guide/installing-themes), in a folder of its own. The
    folder name doesn't matter - Pegasus finds the theme through the `theme.cfg` inside it.
-2. Pick **Retro Mega Neo Remixed** in Pegasus's settings menu.
+2. Pick **Retromega Remix** in Pegasus's settings menu.
 
 ### Artwork
 

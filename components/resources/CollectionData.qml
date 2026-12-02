@@ -57,7 +57,7 @@ Item {
         '3ds', '32x', 'allgames', 'android', 'arcade', 'dreamcast', 'favorites',
         'fc', 'gamecube', 'gamegear', 'gb', 'gba', 'gbc', 'genesis',
         'mastersystem', 'megacd', 'megadrive', 'n64', 'nds', 'neogeo',
-        'neogeocd', 'nes', 'ngp', 'ngpc', 'pcengine', 'pico8', 'ps1', 'ps2', 'ps4', 'psp',
+        'neogeocd', 'nes', 'ngp', 'ngpc', 'pcengine', 'pcports', 'pico8', 'ps1', 'ps2', 'ps4', 'psp',
         'psvita', 'recents', 'saturn', 'segacd', 'sfc', 'snes', 'tg16',
         'vboy', 'wii', 'wiiu', 'wswan', 'wswanc', 'xbox',
     ];
@@ -317,6 +317,7 @@ Item {
         'pcfx': { color: '#7a1e5a', vendor: 'NEC', year: '1994-1998' },
         'pico8': { color: '#1c542d', vendor: 'Lexaloffle', year: '2015', image: 'pico8' },
         'pokemini': { color: '#19b091', vendor: 'Nintendo', year: '2001-2002' },
+        'pcports': { color: '#1d334a', vendor: 'PC' },
         'ports': { color: '#1d334a' },
         'ps2': { color: '#347867', vendor: 'Sony', year: '2000-2013', image: 'ps2' },
         'ps4': { color: '#2b3a67', vendor: 'Sony', year: '2013-2020', image: 'ps4' },
