@@ -23,8 +23,8 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
 - Patch backup: /srv/games/_backups/20261129/retromega-neo-local.patch (older
   local changes); the fork's `homelab` branch is the current source of truth.
 - PC Games collection: the collection logo and sidebar icon use the PC box
-  wordmark (white "PC", transparent). The keyboard/mouse device art is still
-  pending a true-alpha source; the supplied file has an opaque white plate.
+  wordmark (white "PC", transparent); `devices/pcports.png` is the transparent
+  Redragon keyboard/mouse image from PNGItem.
 - PlayStation 4 art: `devices/ps4.png` and `icons/ps4.png` are the DualShock 4
   from Pineapple Graphics' Photoreal Controller Vectors, the same set as the
   other device art, so they have a transparent background and match the rest.
