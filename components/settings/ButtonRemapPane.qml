@@ -3,20 +3,26 @@ import QtQuick 2.15
 // Slide-in panel for remapping the six non-protected buttons. Accept/cancel
 // and the d-pad/analog stick are not listed: navigation always stays where
 // the pad puts it, so only the action buttons move. Changes save immediately
-// to api.memory as 'buttonMap' (physical button -> theme role).
+// to api.memory as 'buttonMap' (global) or 'buttonMapsByCollection' (one
+// override per system).
 Item {
     id: remapRoot;
 
     property bool open: false;
+    // false = All systems, true = the collection currently being browsed
+    property bool scopeCollection: false;
 
     readonly property var sources: theme.remapSources;
+    readonly property var rows: [{ scope: true }].concat(
+        theme.remapSources.map(function (source) { return { scope: false, source: source }; })
+    );
     readonly property var roleLabels: ({
-        details: 'Details',
-        filters: 'Settings',
-        prevPage: 'Prev Page',
-        nextPage: 'Next Page',
-        pageUp: 'Page Up',
-        pageDown: 'Page Down'
+        details: 'Favorite / More',
+        filters: 'Settings / Art',
+        prevPage: 'Jump Back',
+        nextPage: 'Jump Forward',
+        pageUp: 'Details',
+        pageDown: 'Search'
     });
 
     property double itemHeight: {
@@ -34,28 +40,54 @@ Item {
         return psLabels[label] ?? label;
     }
 
+    function scopeLabel() {
+        return scopeCollection && theme.activeCollection !== ''
+            ? 'This system (' + theme.activeCollection + ')'
+            : 'All systems';
+    }
+
     function load() {
+        scopeCollection = theme.activeCollection !== '';
         remapListView.currentIndex = 0;
         remapListView.positionViewAtBeginning();
     }
 
     function moveCurrent(step) {
-        const index = Math.max(0, Math.min(sources.length - 1, remapListView.currentIndex + step));
+        const index = Math.max(0, Math.min(rows.length - 1, remapListView.currentIndex + step));
         if (index === remapListView.currentIndex) return false;
 
         remapListView.currentIndex = index;
         return true;
     }
 
+    function toggleScope() {
+        if (theme.activeCollection === '') {
+            scopeCollection = false;
+            return;
+        }
+        scopeCollection = !scopeCollection;
+    }
+
     // cycle the highlighted button through the roles; setButtonRole swaps
     // with the button that currently owns the role
     function cycleRole(step) {
-        const source = sources[remapListView.currentIndex];
-        const role = theme.buttonMap[source];
+        const row = rows[remapListView.currentIndex];
+        if (row === undefined) return;
+        if (row.scope) {
+            toggleScope();
+            return;
+        }
+
+        const source = row.source;
+        const role = theme.activeButtonMap[source];
         const index = theme.remapRoles.indexOf(role);
         const next = theme.remapRoles[(index + step + theme.remapRoles.length) % theme.remapRoles.length];
 
-        theme.setButtonRole(source, next);
+        if (scopeCollection && theme.activeCollection !== '') {
+            theme.setCollectionButtonRole(theme.activeCollection, source, next);
+        } else {
+            theme.setButtonRole(source, next);
+        }
     }
 
     Rectangle {
@@ -115,7 +147,7 @@ Item {
     ListView {
         id: remapListView;
 
-        model: remapRoot.sources;
+        model: remapRoot.rows;
         delegate: remapDelegate;
         clip: true;
         highlightMoveDuration: 0;
@@ -164,7 +196,7 @@ Item {
             Text {
                 id: buttonName;
 
-                text: remapRoot.buttonLabel(modelData);
+                text: modelData.scope ? 'Apply to' : remapRoot.buttonLabel(modelData.source);
                 verticalAlignment: Text.AlignVCenter;
                 color: isCurrent ? theme.current.focusTextColor : theme.current.blurTextColor;
                 height: parent.height;
@@ -186,7 +218,9 @@ Item {
             Text {
                 id: actionName;
 
-                text: remapRoot.roleLabels[theme.buttonMap[modelData]] ?? '';
+                text: modelData.scope
+                    ? remapRoot.scopeLabel()
+                    : (remapRoot.roleLabels[theme.activeButtonMap[modelData.source]] ?? '');
                 verticalAlignment: Text.AlignVCenter;
                 horizontalAlignment: Text.AlignRight;
                 color: theme.current.accentColor;

@@ -8,8 +8,10 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
 - Auto Light/Dark uses two user-selected themes (Daytime Theme and Night Theme)
   from the full theme list instead of hard-coding Light/Dark.
 - Settings > Controls > **Remap Buttons**: remaps X/Y, LB/RB and LT/RT. A/B,
-  the d-pad and analog sticks are fixed. The mapping is a permutation stored in
-  `api.memory.buttonMap`; assigning a role swaps it with the button that had it.
+  the d-pad and analog sticks are fixed. The pane has an **Apply to** row:
+  All systems, or the current system only. Global maps live in
+  `api.memory.buttonMap`; per-system maps live in `buttonMapsByCollection`.
+  Assigning a role swaps it with the button that had it.
 - Search (RT) has a controller-friendly virtual keyboard: D-pad selects a key,
   X types, A searches, B cancels, Y clears; physical keyboards still type
   directly and the system input method is hidden.

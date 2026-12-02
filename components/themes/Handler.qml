@@ -120,12 +120,36 @@ Item {
     });
     // physical button -> role. A permutation, so every role has one button.
     property var buttonMap: defaultButtonMap;
+    // per-collection overrides, keyed by currentShortName
+    property var collectionButtonMaps: ({});
+    property string activeCollection: '';
+    // true while the player is inside a system (game list, details, search)
+    property bool collectionControlsActive: false;
+    readonly property var activeButtonMap: {
+        if (activeCollection !== '' && collectionButtonMaps[activeCollection] !== undefined) {
+            return collectionButtonMaps[activeCollection];
+        }
+        return buttonMap;
+    }
+    readonly property var inputButtonMap: collectionControlsActive ? activeButtonMap : buttonMap;
 
-    function sourceFor(role) {
-        for (const source in buttonMap) {
-            if (buttonMap[source] === role) return source;
+    function setActiveCollection(value) {
+        activeCollection = value ?? '';
+    }
+
+    function setCollectionControlsActive(value) {
+        collectionControlsActive = value === true;
+    }
+
+    function sourceForIn(map, role) {
+        for (const source in map) {
+            if (map[source] === role) return source;
         }
         return role;
+    }
+
+    function sourceFor(role) {
+        return sourceForIn(inputButtonMap, role);
     }
 
     function keyMatches(event, source) {
@@ -174,7 +198,7 @@ Item {
         // swap with whichever button currently owns the target role, so the
         // mapping stays a permutation instead of leaving a role with two
         // buttons and another with none
-        const targetSource = sourceFor(role);
+        const targetSource = sourceForIn(buttonMap, role);
         const next = {};
         for (const key in buttonMap) next[key] = buttonMap[key];
         next[source] = role;
@@ -182,6 +206,29 @@ Item {
 
         buttonMap = next;
         api.memory.set('buttonMap', JSON.stringify(buttonMap));
+    }
+
+    function setCollectionButtonRole(shortName, source, role) {
+        if (shortName === '') {
+            setButtonRole(source, role);
+            return;
+        }
+
+        const base = collectionButtonMaps[shortName] ?? buttonMap;
+        if (base[source] === undefined || base[source] === role) return;
+
+        const targetSource = sourceForIn(base, role);
+        const next = {};
+        for (const key in base) next[key] = base[key];
+        next[source] = role;
+        next[targetSource] = base[source];
+
+        const maps = {};
+        for (const key in collectionButtonMaps) maps[key] = collectionButtonMaps[key];
+        maps[shortName] = next;
+
+        collectionButtonMaps = maps;
+        api.memory.set('buttonMapsByCollection', JSON.stringify(maps));
     }
 
     function resetButtonMap() {
@@ -203,6 +250,23 @@ Item {
         }
 
         if (validButtonMap(stored)) buttonMap = stored;
+
+        let maps = api.memory.get('buttonMapsByCollection');
+        if (typeof maps === 'string') {
+            try {
+                maps = JSON.parse(maps);
+            } catch (error) {
+                maps = undefined;
+            }
+        }
+
+        const valid = {};
+        if (maps && typeof maps === 'object') {
+            for (const shortName in maps) {
+                if (validButtonMap(maps[shortName])) valid[shortName] = maps[shortName];
+            }
+        }
+        collectionButtonMaps = valid;
     }
 
     function setFontScale() {
