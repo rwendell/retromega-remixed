@@ -11,7 +11,7 @@ Item {
     function showModal() {
         nameFilterModal.anchors.topMargin = 0;
         nameFilterModal.textInput.text = nameFilter;
-        nameFilterModal.textInput.forceActiveFocus();
+        nameFilterModal.focusKeyboard();
     }
 
     function onAcceptPressed() {
