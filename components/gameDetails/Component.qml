@@ -175,6 +175,7 @@ Item {
     Keys.onReleased: {
         if (theme.isPageUp(event) && !event.isAutoRepeat) {
             event.accepted = true;
+            if (!theme.triggerAllowed('pageUp')) return;
 
             if (fullDescriptionShowing) {
                 hideFullDescription();

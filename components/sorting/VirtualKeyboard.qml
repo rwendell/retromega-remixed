@@ -76,6 +76,12 @@ FocusScope {
             return;
         }
 
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            event.accepted = true;
+            submit();
+            return;
+        }
+
         // physical keyboard characters type directly; gamepad events have no text
         if (event.text.length === 1 && event.text.charCodeAt(0) >= 32) {
             event.accepted = true;
@@ -83,21 +89,25 @@ FocusScope {
             return;
         }
 
+        // A is the primary action on the grid: type the highlighted key.
         if (api.keys.isAccept(event)) {
-            event.accepted = true;
-            submit();
-            return;
-        }
-
-        if (theme.isDetails(event)) {
             event.accepted = true;
             activateCurrent();
             return;
         }
 
+        // Search is on the left face button, not A. X and Y sit left/top on
+        // Xbox-style pads but top/left on Nintendo-style ones, so the roles
+        // swap with the layout just like the other screens.
+        if (theme.isDetails(event)) {
+            event.accepted = true;
+            if (theme.xboxMode) submit(); else clear();
+            return;
+        }
+
         if (theme.isFilters(event)) {
             event.accepted = true;
-            clear();
+            if (theme.xboxMode) clear(); else submit();
             return;
         }
     }

@@ -101,13 +101,13 @@ Item {
         // L2
         if (theme.isPageUp(event)) {
             event.accepted = true;
-            onAttractPressed();
+            if (theme.triggerAllowed('pageUp')) onAttractPressed();
         }
 
         // R2
         if (theme.isPageDown(event)) {
             event.accepted = true;
-            onSearchPressed();
+            if (theme.triggerAllowed('pageDown')) onSearchPressed();
         }
     }
 

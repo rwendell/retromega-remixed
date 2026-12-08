@@ -114,14 +114,17 @@ Item {
             onCancelPressed();
         }
 
+        // X/Y sit left/top on Xbox-style pads but top/left on Nintendo-style
+        // ones, so keep the physical positions (left = title, top = next)
+        // rather than the printed letters, as the other screens do.
         if (theme.isDetails(event)) {
             event.accepted = true;
-            onDetailsPressed();
+            if (theme.xboxMode) onDetailsPressed(); else nextVideo();
         }
 
         if (theme.isFilters(event)) {
             event.accepted = true;
-            nextVideo();
+            if (theme.xboxMode) nextVideo(); else onDetailsPressed();
         }
     }
 
@@ -136,7 +139,7 @@ Item {
 
         if (theme.isPageUp(event)) {
             event.accepted = true;
-            onCancelPressed();
+            if (theme.triggerAllowed('pageUp')) onCancelPressed();
         }
     }
 

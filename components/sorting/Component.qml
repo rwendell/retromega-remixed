@@ -55,16 +55,6 @@ Item {
             event.accepted = true;
             onCancelPressed();
         }
-
-        if (api.keys.isAccept(event)) {
-            event.accepted = true;
-            onAcceptPressed();
-        }
-
-        if (theme.isDetails(event)) {
-            event.accepted = true;
-            onClearPressed();
-        }
     }
 
     // R2 - pressing Search again while already on this screen backs out of it,
@@ -78,7 +68,7 @@ Item {
 
         if (theme.isPageDown(event)) {
             event.accepted = true;
-            onCancelPressed();
+            if (theme.triggerAllowed('pageDown')) onCancelPressed();
         }
     }
 

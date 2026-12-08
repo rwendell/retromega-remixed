@@ -175,21 +175,20 @@ Item {
                 rightMargin: 1;
             }
 
-            // Only the order differs: Xbox (the default - see
-            // settings/Handler.qml) leads with Accept, Nintendo-style pads
-            // lead with Cancel. The printed letters come from
-            // theme.buttonGuide either way, which already handles X and Y
-            // being swapped between the two styles (see SwitchButtons.qml)
+            // Xbox (the default - see settings/Handler.qml) leads with Type;
+            // Nintendo-style pads lead with Cancel. Search/Clear follow the
+            // physical left/top buttons, which are X/Y on Xbox but Y/X on
+            // Nintendo-style pads - theme.buttonGuide prints the right letter.
             buttons: theme.xboxMode ? [
-                { title: 'Search', key: theme.buttonGuide.accept, square: false, sigValue: 'accept' },
+                { title: 'Type', key: theme.buttonGuide.accept, square: false, sigValue: 'type' },
                 { title: 'Cancel', key: theme.buttonGuide.cancel, square: false, sigValue: 'cancel' },
-                { title: 'Type', key: theme.buttonGuide.details, square: false, sigValue: 'type' },
+                { title: 'Search', key: theme.buttonGuide.details, square: false, sigValue: 'accept' },
                 { title: 'Clear', key: theme.buttonGuide.filters, square: false, sigValue: 'clear' },
             ] : [
                 { title: 'Cancel', key: theme.buttonGuide.cancel, square: false, sigValue: 'cancel' },
-                { title: 'Search', key: theme.buttonGuide.accept, square: false, sigValue: 'accept' },
-                { title: 'Type', key: theme.buttonGuide.details, square: false, sigValue: 'type' },
-                { title: 'Clear', key: theme.buttonGuide.filters, square: false, sigValue: 'clear' },
+                { title: 'Type', key: theme.buttonGuide.accept, square: false, sigValue: 'type' },
+                { title: 'Search', key: theme.buttonGuide.filters, square: false, sigValue: 'accept' },
+                { title: 'Clear', key: theme.buttonGuide.details, square: false, sigValue: 'clear' },
             ];
 
             onFooterButtonClicked: {

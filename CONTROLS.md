@@ -156,9 +156,9 @@ RT/ZR - now shown as a "Search" button in the footer, beside Attract (Collection
 |controller|touch|action|
 |----------|-----|------|
 |`D-pad`|`tap a key`|select a key in the virtual keyboard|
-|`A button`|`Search`|apply the search|
+|`A button`|`Type`|type the selected key|
 |`B button`|`tap outside modal window`|discard name filter changes|
-|`X button`|`Type`|type the selected key|
+|`X button`|`Search`|apply the search|
 |`Y button`|`Clear`|clear the name filter|
 |`keyboard`| - |type directly; Backspace deletes, Enter searches|
 

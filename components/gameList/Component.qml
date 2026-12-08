@@ -590,13 +590,14 @@ Item {
         // R2 - always opens search
         if (theme.isPageDown(event)) {
             event.accepted = true;
-            onSearchPressed();
+            if (theme.triggerAllowed('pageDown')) onSearchPressed();
         }
 
         // L2 - Vertical Mode: attract mode from the sidebar, game details
         // from the game list. List layout: always game details.
         if (theme.isPageUp(event)) {
             event.accepted = true;
+            if (!theme.triggerAllowed('pageUp')) return;
 
             if (theme.verticalMode && sidebarFocused) {
                 onAttractPressed();

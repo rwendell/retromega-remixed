@@ -149,6 +149,28 @@ Item {
     function isPageUp(event) { return keyMatches(event, sourceFor('pageUp')); }
     function isPageDown(event) { return keyMatches(event, sourceFor('pageDown')); }
 
+    // Analogue triggers cross Pegasus' digital threshold more than once per
+    // pull, and each screen acts on the release, so one squeeze can fire twice
+    // - and the second release lands on whatever screen the first one opened.
+    // Timestamped here, not in a screen, so it survives that switch.
+    // shortcut: 300 ms window covers the release-driven Search/Details/Demo
+    // actions; a trigger remapped onto a press-driven role is not debounced.
+    property var lastTriggerAt: ({});
+    readonly property int triggerDebounceMs: 300;
+
+    // true when this role may act now. Only an analogue trigger is debounced;
+    // a role remapped onto a digital button is not.
+    function triggerAllowed(role) {
+        const source = sourceFor(role);
+        if (source !== 'pageUp' && source !== 'pageDown') return true;
+
+        const now = Date.now();
+        if (now - (lastTriggerAt[source] ?? 0) < triggerDebounceMs) return false;
+
+        lastTriggerAt[source] = now;
+        return true;
+    }
+
     function validButtonMap(map) {
         if (!map || typeof map !== 'object') return false;
 

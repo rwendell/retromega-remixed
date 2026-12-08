@@ -13,8 +13,9 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
   The digital trigger press is used, not an analog axis value. Stored in
   `api.memory.buttonMap`.
 - Search (RT) has a controller-friendly virtual keyboard: D-pad selects a key,
-  X types, A searches, B cancels, Y clears; physical keyboards still type
-  directly and the system input method is hidden.
+  A types, B cancels, the left face button searches and the top one clears
+  (printed X/Y, swapped on Switch layouts like the other screens); physical
+  keyboards still type directly and the system input method is hidden.
 - The full description ("MORE") scrolls with the mouse wheel, Page Up/Page
   Down, pointer movement, and by holding the pointer in the top/bottom 12%
   edge. Plasma Bigscreen maps the right stick to the pointer, so the stick
@@ -25,6 +26,10 @@ Fork: https://github.com/rwendell/retromega-remixed, branch `homelab`. Upstream 
 - The visible "Attract" labels are renamed to "Demo" in the footer and the
   settings row. Internal keys and the `attract` view id are unchanged.
 - Demo mode is still manual (LT/L2). It is not an idle screensaver.
+- Analogue trigger releases are debounced (300 ms) in the theme, so one pull
+  cannot open and immediately close Search/Details when the axis bounces across
+  Pegasus' digital threshold. State is shared, so it holds across the screen
+  change the first release caused.
 - Patch backup: /srv/games/_backups/20261129/retromega-neo-local.patch (older
   local changes); the fork's `homelab` branch is the current source of truth.
 - PC Games collection: the collection logo and sidebar icon use the PC box
